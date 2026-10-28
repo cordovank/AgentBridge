@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  agentbridge:
+    image: agentbridge:latest
+    container_name: agentbridge
+    ports:
+      - "8080:8080"
+    environment:
+      CRM_BASE_URL: http://crm-backend:8000
+      CRM_API_TOKEN: agent123
+      LLM_PROVIDER: openai          # or ollama
+      LLM_MODEL: gpt-5-nano         # gpt-oss
+    depends_on:
+      - crm-backend
+
+  crm-backend:
+    image: cordn29/crmsys:0.2.0-amd64
+    container_name: crm-backend
+    ports:
+      - "8000:8000"
